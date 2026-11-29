@@ -1,0 +1,83 @@
+data:
+  start: 2015-01-01
+  end: 2025-12-31
+  max_absolute_overnight_gap: 0.25
+  max_missing_day_ratio: 0.01
+
+periods:
+  warmup:
+    start: 2015-01-01
+    end: 2015-12-31
+  in_sample:
+    start: 2016-01-01
+    end: 2021-12-31
+  out_of_sample:
+    start: 2022-01-01
+    end: 2025-12-31
+
+assets:
+  benchmark: sh.000300
+  sectors:
+    - sh.510300
+    - sh.510500
+    - sz.159915
+    - sh.510880
+    - sh.510050
+    - sh.512010
+    - sz.159928
+    - sh.510230
+    - sh.510410
+  defensive:
+    - sh.518880
+    - sh.511010
+    - sh.511880
+
+strategy:
+  mode: full
+  rebalance_frequency: M
+  biweekly_anchor: 2016-01-08
+  annualization_days: 252
+  top_k: 3
+  keep_rank: 4
+  factors_only_weighting: inverse_volatility
+  factors:
+    momentum_lookbacks: [60, 120]
+    momentum_weights: [0.5, 0.5]
+    momentum_skip: 5
+    volatility_window: 60
+    volatility_floor: 0.05
+    trend_window: 60
+    downside_window: 60
+    winsor_quantiles: [0.05, 0.95]
+    weights:
+      risk_adj_mom: 0.50
+      trend_quality: 0.25
+      low_downside_vol: 0.25
+  timing:
+    risk_ma_window: 120
+    risk_return_window: 60
+    market_ma_window: 120
+    market_vol_window: 20
+    target_vol: 0.15
+    market_vol_floor: 0.08
+    min_vol_scale: 0.30
+    max_vol_scale: 1.00
+    bear_equity_cap: 0.50
+  defense:
+    gold: sh.518880
+    bond: sh.511010
+    cash: sh.511880
+    ma_window: 60
+    gold_cap: 0.50
+
+backtest:
+  initial_capital: 1000000
+  commission_rate: 0.0003
+  stamp_tax_rate: 0.0
+  slippage: 0.0005
+  min_weight_diff: 0.05
+  lot_size: 100
+  execution_price: next_open
+  event_threshold: 0.20
+  annualization_days: 252
+  rf: 0.02

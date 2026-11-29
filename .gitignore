@@ -1,0 +1,10 @@
+/.venv/
+/work/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/data/raw/
+/data/processed/
+/outputs/*.log
+/docs/量化系统.pptx
+~$*.pptx

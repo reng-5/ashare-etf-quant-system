@@ -1,0 +1,11 @@
+pandas>=2.2,<4
+numpy>=1.26,<3
+pyarrow>=19,<25
+PyYAML>=6,<7
+baostock>=0.9.4,<1
+akshare>=1.20.54,<2
+requests>=2.31,<3
+matplotlib>=3.9,<4
+plotly>=6.1,<7
+streamlit>=1.50,<2
+pytest>=8,<10
